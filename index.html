@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartBiz — Analítica para microempresas</title>
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #06b6d4;
+      --muted: #94a3b8;
+      --glass: rgba(255,255,255,0.03);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #071128 0%, #081829 100%);
+      color: #e6eef6;
+      line-height: 1.4;
+    }
+
+    .container { max-width: 1100px; margin: 36px auto; padding: 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .logo {
+      width: 56px; height: 56px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+    .hero { display: grid; grid-template-columns: 1fr 420px; gap: 28px; margin-top: 28px; align-items: center; }
+    .card { background: var(--card); padding: 22px; border-radius: 14px; box-shadow: 0 6px 28px rgba(2,6,23,0.6); }
+    h1 { margin: 0; font-size: 28px; }
+    p.lead { color: var(--muted); margin-top: 10px; }
+    .cta { margin-top: 18px; display: flex; gap: 12px; }
+    .btn { padding: 12px 16px; border-radius: 10px; border: 0; cursor: pointer; font-weight: 600; }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), #7c3aed); color: #021226; }
+    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.06); color: var(--muted); }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .feature { background: var(--glass); padding: 12px; border-radius: 10px; }
+    .right-panel { display: flex; flex-direction: column; gap: 12px; }
+    .demo-inputs label { display: block; color: var(--muted); font-size: 13px; margin-top: 8px; }
+    input[type="number"], input[type="text"], textarea {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.04); background: transparent; color: inherit;
+    }
+    .results {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 14px; text-align: center; }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .right-panel { order: 2; }
+    }
+    @media (max-width: 560px) {
+      .features { grid-template-columns: 1fr; }
+      .brand .logo { width: 44px; height: 44px; }
+    }
+    .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.04); color: var(--accent); font-weight: 700; font-size: 13px; }
+    .small { font-size: 13px; color: var(--muted); }
+
+    /* pequeño ajuste para botones */
+    .btn:active { transform: translateY(1px); }
+  </style>
+  <link rel="stylesheet" href="modules/loans/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SB</div>
+        <div>
+          <div style="font-weight:700">SmartBiz</div>
+          <div class="small">IA para microempresas</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Características</a>
+        <a href="#demo">Demo</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="card">
+          <span class="badge">Lanzamiento alfa</span>
+          <h1>SmartBiz — Analítica simple para microempresas</h1>
+          <p class="lead">Convierte tus ventas y gastos en decisiones automáticas. Recomendaciones de precios, control de inventario y estrategias de venta hechas con IA — sin necesidad de ser experto.</p>
+          <div class="cta">
+            <button class="btn btn-primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Probar demo</button>
+            <button class="btn btn-ghost" onclick="openWhatsApp()">Contactar por WhatsApp</button>
+          </div>
+
+          <div class="features" id="features">
+            <div class="feature"><strong>Recomendaciones de precio</strong><div class="small">Ajustes según margen y competencia (simulado).</div></div>
+            <div class="feature"><strong>Control de inventario</strong><div class="small">Alertas cuando stock está bajo.</div></div>
+            <div class="feature"><strong>Panel sencillo</strong><div class="small">Visualización clara para emprendedores.</div></div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:12px">
+          <div class="card" style="flex:1">
+            <strong>Beneficio esperado</strong>
+            <p class="small">Hasta 10-25% de mejora en margen mediante recomendaciones prácticas y control de costos.</p>
+          </div>
+          <div class="card" style="width:220px;text-align:center;align-self:center">
+            <div style="font-size:22px;font-weight:800">Micro</div>
+            <div class="small">Precio accesible</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-panel">
+        <div class="card">
+          <h3 id="demo">Demo interactiva</h3>
+          <p class="small">Introduce datos mensuales de ventas para recibir recomendaciones automáticas.</p>
+          <div class="demo-inputs">
+            <label>Nombre del negocio</label>
+            <input id="bizName" type="text" placeholder="Ej: Panadería Doña Rosa" />
+            <label>Ventas mensuales (S/)</label>
+            <input id="sales" type="number" min="0" placeholder="Ej: 12000" />
+            <label>Costos mensuales (S/)</label>
+            <input id="costs" type="number" min="0" placeholder="Ej: 9000" />
+            <label>Stock actual (unidades)</label>
+            <input id="stock" type="number" min="0" placeholder="Ej: 40" />
+            <label>Precio promedio por unidad (S/)</label>
+            <input id="price" type="number" min="0" step="0.01" placeholder="Ej: 4.50" />
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn btn-primary" onclick="runDemo()">Analizar</button>
+              <button class="btn btn-ghost" onclick="resetDemo()">Restablecer</button>
+            </div>
+          </div>
+          <div id="result" class="results" style="display:none"></div>
+        </div>
+
+        <div class="card small">
+          <strong>¿Qué hace la demo?</strong>
+          <div>Usa reglas heurísticas para sugerir cambios de precio, niveles de reposición y margen objetivo. Es una simulación; una integración real con IA/ML se haría en el backend.</div>
+        </div>
+      </aside>
+    </section>
+
+    <section style="margin-top:18px" class="card">
+      <h3>¿Listo para digitalizar tu negocio?</h3>
+      <p class="small">Regístrate y recibe atención por WhatsApp. También ofrecemos integración con sistemas de punto de venta y reportes mensuales.</p>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <input id="userName" type="text" placeholder="Tu nombre" style="max-width:220px" />
+        <input id="userPhone" type="text" placeholder="+51 9XXXXXXXX" style="max-width:220px" />
+        <button class="btn btn-primary" onclick="sendSignupWhatsApp()">Enviar registro por WhatsApp</button>
+      </div>
+    </section>
+
+    <footer id="contact">
+      © 2025 SmartBiz — Hecho para microempresas • <a href="#" style="color:var(--muted);text-decoration:none">Política de privacidad</a>
+    </footer>
+  </div>
+
+  <script>
+    // Abre chat directo en WhatsApp con mensaje informativo
+    function openWhatsApp(){
+      const phone = '51986448295'; // Tu número configurado (955 340 650)
+      const text = encodeURIComponent('Hola, quiero más info sobre SmartBiz para mi negocio');
+      const url = `https://wa.me/${phone}?text=${text}`;
+      window.open(url, '_blank');
+    }
+
+    // Envía registro por WhatsApp con nombre y teléfono ingresados
+    function sendSignupWhatsApp(){
+      const name = document.getElementById('userName').value.trim();
+      const phone = document.getElementById('userPhone').value.trim();
+      if(!name || !phone){
+        alert('Por favor completa tu nombre y teléfono.');
+        return;
+      }
+      const myPhone = '51986448295'; // Tu número configurado
+      const message = encodeURIComponent(`Registro SmartBiz%0ANombre: ${name}%0ATeléfono: ${phone}`);
+      window.open(`https://wa.me/${myPhone}?text=${message}`,'_blank');
+    }
+
+    // Lógica de la demo: calcula margen, aconseja precio e inventario
+    function runDemo(){
+      const biz = document.getElementById('bizName').value || 'Tu negocio';
+      const sales = parseFloat(document.getElementById('sales').value) || 0;
+      const costs = parseFloat(document.getElementById('costs').value) || 0;
+      const stock = parseFloat(document.getElementById('stock').value) || 0;
+      const price = parseFloat(document.getElementById('price').value) || 0;
+
+      const resultEl = document.getElementById('result');
+      const profit = sales - costs;
+      const margin = sales>0? (profit/sales)*100 : 0;
+
+      let priceAdvice = '';
+      if(margin < 10) priceAdvice = 'Margen bajo. Considera aumentar el precio ~10-15% o reducir costos.';
+      else if(margin < 20) priceAdvice = 'Margen aceptable. Podrías optimizar costos o mantener precios.';
+      else priceAdvice = 'Margen saludable. Mantén estrategia y concentra en crecer ventas.';
+
+      const monthlyUnits = price>0? Math.round(sales/price) : 0;
+      const monthsStock = (monthlyUnits>0) ? (stock / monthlyUnits).toFixed(1) : 'N/A';
+      let inventoryAdvice = '';
+      if(monthsStock === 'N/A') inventoryAdvice = 'Ingresa un precio y ventas para evaluar inventario.';
+      else if(parseFloat(monthsStock) < 0.5) inventoryAdvice = 'Stock crítico: reponer en los próximos 7 días.';
+      else if(parseFloat(monthsStock) < 1.5) inventoryAdvice = 'Stock bajo: planificar reposición mensual.';
+      else inventoryAdvice = 'Stock OK para >1.5 meses. Considera promociones para acelerar rotación.';
+
+      const targetMargin = Math.max(15, Math.round(margin + 5));
+      const suggestions = [];
+      suggestions.push(`<strong>Negocio:</strong> ${biz}`);
+      suggestions.push(`<strong>Ventas mensuales:</strong> S/ ${sales.toLocaleString('es-PE')}`);
+      suggestions.push(`<strong>Costos mensuales:</strong> S/ ${costs.toLocaleString('es-PE')}`);
+      suggestions.push(`<strong>Beneficio estimado:</strong> S/ ${profit.toLocaleString('es-PE')} (${margin.toFixed(1)}% margen)`);
+      suggestions.push(`<strong>Recomendación de precio:</strong> ${priceAdvice}`);
+      suggestions.push(`<strong>Análisis de inventario:</strong> ${inventoryAdvice} (≈ ${monthsStock} meses de stock)`);
+      suggestions.push(`<strong>Margen objetivo sugerido:</strong> ${targetMargin}%`);
+
+      let priceChangeNote = '';
+      if(margin < 10 && price>0){
+        const newPrice = (price * 1.12).toFixed(2);
+        priceChangeNote = `Prueba aumentar el precio de S/ ${price.toFixed(2)} a S/ ${newPrice} y monitorea efecto en demanda.`;
+        suggestions.push(`<strong>Acción sugerida:</strong> ${priceChangeNote}`);
+      }
+
+      resultEl.innerHTML = suggestions.map(s => `<div style="margin-bottom:8px">${s}</div>`).join('');
+      resultEl.style.display = 'block';
+      resultEl.scrollIntoView({behavior:'smooth'});
+    }
+
+    // Restablece los inputs y oculta resultados
+    function resetDemo(){
+      ['bizName','sales','costs','stock','price'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(el) el.value = '';
+      });
+      const resultEl = document.getElementById('result');
+      if(resultEl) resultEl.style.display = 'none';
+    }
+  </script>
+
+<!-- SmartBiz — Módulo de Préstamos (inline) -->
+<section id="loans-module" class="container" style="margin-top:20px">
+  <div class="cards">
+    <article class="card">
+      <h3>Préstamos — Resumen</h3>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-label">Saldo total</div><div id="kpi-saldo" class="kpi-value">S/ 0.00</div></div>
+        <div class="kpi"><div class="kpi-label">Cuota del mes</div><div id="kpi-cuota" class="kpi-value">S/ 0.00</div></div>
+        <div class="kpi"><div class="kpi-label">Próximo vencimiento</div><div id="kpi-next" class="kpi-value">—</div></div>
+        <div class="kpi"><div class="kpi-label">Riesgo</div><div id="kpi-risk" class="kpi-value"><span class="chip green">Bajo</span></div></div>
+      </div>
+      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btn-add-loan" class="btn primary">Agregar préstamo</button>
+        <button id="btn-export" class="btn">Exportar calendario (CSV)</button>
+        <button id="btn-notif" class="btn">Activar recordatorios</button>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Préstamos</h3>
+      <div id="loans-empty" class="empty">Aún no registras préstamos. ¡Agrega el primero!</div>
+      <table id="tbl-loans" class="table hidden">
+        <thead><tr><th>Banco</th><th>Producto</th><th>Monto</th><th>TEA</th><th>Plazo</th><th>Desembolso</th><th>Estado</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </article>
+    <article class="card">
+      <h3>Calendario de pagos</h3>
+      <div id="schedules-empty" class="empty">No hay cuotas pendientes.</div>
+      <table id="tbl-schedule" class="table hidden">
+        <thead><tr><th>Fecha</th><th>Préstamo</th><th>Cuota</th><th>Interés</th><th>Amortización</th><th>Saldo</th><th>Estado</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </article>
+    <article class="card">
+      <h3>¿Necesitas un préstamo?</h3>
+      <ul class="links">
+        <li><a href="https://www.bbva.pe/personas/productos/prestamos/prestamo-personal.html" target="_blank" rel="noopener">BBVA Perú — Préstamo Personal</a></li>
+        <li><a href="https://www.viabcp.com/prestamos/prestamo-efectivo" target="_blank" rel="noopener">BCP — Préstamo en línea</a></li>
+        <li><a href="https://www.scotiabank.com.pe/Personas/Productos/Prestamos/Prestamo-efectivo" target="_blank" rel="noopener">Scotiabank — Préstamo Personal</a></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- Botón Compartir -->
+<div class="container" style="margin: 10px auto 28px auto; display:flex; justify-content:flex-end;">
+  <button id="btn-share-smartbiz" class="btn">Compartir SmartBiz</button>
+</div>
+
+<!-- Modal Compartir / QR -->
+<dialog id="share-modal" class="modal">
+  <form method="dialog" class="form" id="share-form">
+    <h3>Compartir SmartBiz</h3>
+    <p class="muted">Escanea el código o comparte el enlace.</p>
+    <div style="display:grid; grid-template-columns: 240px 1fr; gap:16px; align-items:center;">
+      <div style="background:#0f1014; border:1px solid var(--border); border-radius:12px; display:flex; align-items:center; justify-content:center; padding:10px;">
+        <img id="qr-img" alt="QR SmartBiz" width="220" height="220" />
+      </div>
+      <div>
+        <label>Enlace público
+          <input id="share-url" type="text" readonly />
+        </label>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <button id="btn-copy-link" type="button" class="btn">Copiar enlace</button>
+          <a id="btn-download-qr" class="btn" download="smartbiz-qr.png">Descargar QR</a>
+          <a id="btn-wa" class="btn" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <menu class="actions" style="margin-top:14px;">
+      <button class="btn">Cerrar</button>
+    </menu>
+  </form>
+</dialog>
+
+<!-- Modal del módulo de préstamos -->
+<dialog id="loan-modal" class="modal">
+  <form id="loan-form" method="dialog" class="form">
+    <h3>Agregar / editar préstamo</h3>
+    <div class="grid">
+      <label>Banco/Entidad <input type="text" name="lender" required placeholder="BBVA, BCP, Scotiabank…"></label>
+      <label>Producto <input type="text" name="productName" required placeholder="Préstamo Personal"></label>
+      <label>Monto desembolsado (S/)<input type="number" step="0.01" min="0" name="principal" required></label>
+      <label>TEA (% anual)<input type="number" step="0.0001" min="0" name="tea" required></label>
+      <label>Comisiones / seguro (S/) por cuota<input type="number" step="0.01" min="0" name="fee" value="0"></label>
+      <label>Plazo (meses)<input type="number" min="1" name="termMonths" required></label>
+      <label>Modalidad
+        <select name="amortizationMethod"><option value="french">Francés (cuota fija)</option></select>
+      </label>
+      <label>Día de pago (1–28)<input type="number" min="1" max="28" name="dueDay" required></label>
+      <label>Fecha de desembolso<input type="date" name="disbursementDate" required placeholder="aaaa-mm-dd"></label>
+      <label>Estado
+        <select name="status"><option value="vigente" selected>Vigente</option><option value="cancelado">Cancelado</option></select>
+      </label>
+    </div>
+    <menu class="actions">
+      <button value="cancel" class="btn">Cancelar</button>
+      <button type="submit" class="btn primary">Guardar</button>
+    </menu>
+  </form>
+</dialog>
+
+<script src="modules/loans/script.js"></script>
+  <script src="audio/button.js" defer></script>
+  <script src="audio/init.js" defer></script>
+  <script src="audio/widget.js" defer></script>
+</body>
+</html>

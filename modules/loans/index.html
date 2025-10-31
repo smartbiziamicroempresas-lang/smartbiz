@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartBiz — Préstamos</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">SmartBiz <span class="badge">Préstamos</span></div>
+  <nav class="nav">
+    <div id="smartbiz-audio-btn-slot"></div>
+    <button id="btn-add-loan" class="btn primary">Agregar préstamo</button>
+    <button id="btn-export" class="btn">Exportar calendario (CSV)</button>
+    <button id="btn-notif" class="btn">Activar recordatorios</button>
+  </nav>
+</header>
+<main class="container">
+  <section class="cards">
+    <article class="card">
+      <h3>Resumen</h3>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-label">Saldo total</div><div id="kpi-saldo" class="kpi-value">S/ 0.00</div></div>
+        <div class="kpi"><div class="kpi-label">Cuota del mes</div><div id="kpi-cuota" class="kpi-value">S/ 0.00</div></div>
+        <div class="kpi"><div class="kpi-label">Próximo vencimiento</div><div id="kpi-next" class="kpi-value">—</div></div>
+        <div class="kpi"><div class="kpi-label">Riesgo</div><div id="kpi-risk" class="kpi-value"><span class="chip green">Bajo</span></div></div>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Préstamos</h3>
+      <div id="loans-empty" class="empty">Aún no registras préstamos. ¡Agrega el primero!</div>
+      <table id="tbl-loans" class="table hidden">
+        <thead><tr><th>Banco</th><th>Producto</th><th>Monto</th><th>TEA</th><th>Plazo</th><th>Desembolso</th><th>Estado</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </article>
+    <article class="card">
+      <h3>Calendario de pagos</h3>
+      <div id="schedules-empty" class="empty">No hay cuotas pendientes.</div>
+      <table id="tbl-schedule" class="table hidden">
+        <thead><tr><th>Fecha</th><th>Préstamo</th><th>Cuota</th><th>Interés</th><th>Amortización</th><th>Saldo</th><th>Estado</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </article>
+    <article class="card">
+      <h3>¿Necesitas un préstamo?</h3>
+      <ul class="links">
+        <li><a href="https://www.bbva.pe/personas/productos/prestamos/prestamo-personal.html" target="_blank" rel="noopener">BBVA Perú — Préstamo Personal</a></li>
+        <li><a href="https://www.viabcp.com/prestamos/prestamo-efectivo" target="_blank" rel="noopener">BCP — Préstamo en línea</a></li>
+        <li><a href="https://www.scotiabank.com.pe/Personas/Productos/Prestamos/Prestamo-efectivo" target="_blank" rel="noopener">Scotiabank — Préstamo Personal</a></li>
+      </ul>
+    </article>
+  </section>
+</main>
+<dialog id="loan-modal" class="modal">
+  <form id="loan-form" method="dialog" class="form">
+    <h3>Agregar / editar préstamo</h3>
+    <div class="grid">
+      <label>Banco/Entidad <input type="text" name="lender" required placeholder="BBVA, BCP, Scotiabank…"></label>
+      <label>Producto <input type="text" name="productName" required placeholder="Préstamo Personal"></label>
+      <label>Monto desembolsado (S/)<input type="number" step="0.01" min="0" name="principal" required></label>
+      <label>TEA (% anual)<input type="number" step="0.0001" min="0" name="tea" required></label>
+      <label>Comisiones / seguro (S/) por cuota<input type="number" step="0.01" min="0" name="fee" value="0"></label>
+      <label>Plazo (meses)<input type="number" min="1" name="termMonths" required></label>
+      <label>Modalidad
+        <select name="amortizationMethod"><option value="french">Francés (cuota fija)</option></select>
+      </label>
+      <label>Día de pago (1–28)<input type="number" min="1" max="28" name="dueDay" required></label>
+      <label>Fecha de desembolso<input type="date" name="disbursementDate" required placeholder="aaaa-mm-dd"></label>
+      <label>Estado
+        <select name="status"><option value="vigente" selected>Vigente</option><option value="cancelado">Cancelado</option></select>
+      </label>
+    </div>
+    <menu class="actions">
+      <button type="button" class="btn" onclick="document.getElementById('loan-modal').close()">Cancelar</button>
+      <button type="submit" class="btn primary">Guardar</button>
+    </menu>
+  </form>
+</dialog>
+<footer class="footer">
+  <span>Zona horaria: America/Lima • Recordatorio 3 días antes de cada vencimiento</span>
+</footer>
+<script src="script.js"></script>
+
+  <!-- SmartBiz Audio Pack -->
+  <script>
+    window.SmartBizAudio = {
+      enabled: true,
+      volume: 1.0,
+      storageKeyEnabled: 'smartbiz_audio_enabled',
+      storageKeyVolume: 'smartbiz_audio_volume'
+    };
+  </script>
+  <script src="audio/init.js" defer></script>
+  <script src="audio/widget.js" defer></script>
+
+  <script src="audio/button.js" defer></script>
+</body>
+</html>
